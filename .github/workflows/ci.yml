@@ -1,0 +1,27 @@
+name: Service and quality gate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m pytest -q
+      - name: Accept eligible candidate
+        run: python -m return_risk.pipeline gate --report tests/fixtures/gate-pass.json
+      - name: Block regression
+        shell: bash
+        run: |
+          status=0
+          python -m return_risk.pipeline gate --report tests/fixtures/gate-block.json || status=$?
+          test "$status" -eq 3

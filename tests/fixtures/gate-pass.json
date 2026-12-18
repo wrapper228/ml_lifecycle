@@ -1,0 +1,7 @@
+{
+  "source_type": "synthetic_test_fixture",
+  "models": {
+    "baseline": {"f1": 0.72, "contract_passed": true},
+    "candidate": {"f1": 0.74, "contract_passed": true}
+  }
+}

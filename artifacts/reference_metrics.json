@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/wrapper228/mds_course_project/blob/c538cfee3425b7681d780f3b064b560c4e282a2c/stage3_return_model/analyze_best_return_model.ipynb",
+  "source_commit": "c538cfee3425b7681d780f3b064b560c4e282a2c",
+  "source_type": "notebook",
+  "metric": "f1_score",
+  "positive_class": "was_returned = returnQuantity > 0",
+  "split": "stratified_holdout",
+  "results": {
+    "LogisticRegression": 0.723843,
+    "MLPClassifier": 0.741720
+  }
+}

@@ -1,0 +1,16 @@
+{"id":"normal-01","category":"standard","input":{"price":29.99,"rrp":49.99,"color_code":"1000","size_code":"40","product_group":"3.0"},"expected_status":200}
+{"id":"normal-02","category":"without_discount","input":{"price":39.99,"rrp":39.99,"color_code":"1001","size_code":"M","product_group":"8.0"},"expected_status":200}
+{"id":"normal-03","category":"missing_rrp","input":{"price":29.99,"color_code":"1001","size_code":"S","product_group":"3.0"},"expected_status":200}
+{"id":"normal-04","category":"missing_group","input":{"price":29.99,"rrp":50.0,"color_code":"1002","size_code":"42","product_group":null},"expected_status":200}
+{"id":"edge-01","category":"zero_price","input":{"price":0,"rrp":19.99,"color_code":"1003","size_code":"38"},"expected_status":200}
+{"id":"edge-02","category":"negative_discount","input":{"price":30.00,"rrp":25.00,"color_code":"1004","size_code":"XL","product_group":"2.0"},"expected_status":200}
+{"id":"edge-03","category":"rare_codes","input":{"price":44.0,"rrp":99.9,"color_code":"demo-unknown-color","size_code":"ONE SIZE","product_group":"demo-unknown-group"},"expected_status":200}
+{"id":"edge-04","category":"price_limit","input":{"price":10000,"rrp":10000,"color_code":"1006","size_code":"44"},"expected_status":200}
+{"id":"edge-05","category":"code_limit","input":{"price":14.5,"color_code":"abcdefghijklmnopqrstuvwxyz123456","size_code":"36"},"expected_status":200}
+{"id":"invalid-01","category":"empty_object","input":{},"expected_status":422}
+{"id":"invalid-02","category":"negative_price","input":{"price":-1,"color_code":"1000","size_code":"40"},"expected_status":422}
+{"id":"invalid-03","category":"price_type","input":{"price":"29.99","color_code":"1000","size_code":"40"},"expected_status":422}
+{"id":"invalid-04","category":"unexpected_personal_field","input":{"price":20.0,"color_code":"1000","size_code":"40","customer_id":"synthetic-id"},"expected_status":422}
+{"id":"invalid-05","category":"invalid_characters","input":{"price":20.0,"color_code":"<invalid>","size_code":"40"},"expected_status":422}
+{"id":"invalid-06","category":"code_too_long","input":{"price":20.0,"color_code":"abcdefghijklmnopqrstuvwxyz1234567","size_code":"40"},"expected_status":422}
+{"id":"invalid-07","category":"price_too_high","input":{"price":10001,"color_code":"1000","size_code":"40"},"expected_status":422}

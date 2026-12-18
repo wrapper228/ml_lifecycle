@@ -1,0 +1,9 @@
+.env
+.local/
+.venv*/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pkl
+*.joblib
+orders_train.txt
